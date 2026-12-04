@@ -1,7 +1,209 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><title>全球机会门户</title></head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球机会门户 · 活动/志愿者/交换/资助一站式汇总</title><link rel="stylesheet" href="assets/style.css">
+</head>
 <body>
-<p>主程序 index.html 正在通过本地构建生成，详见同仓库 README。</p>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">🌏 全球机会 <span>门户</span></div>
+    <div class="nav-links" id="navLinks">
+      <button data-view="home" class="active">首页</button>
+      <button data-view="explore">活动库 / 筛选</button>
+      <button data-view="match">智能匹配</button>
+      <button data-view="budget">预算 & 对比</button>
+      <button data-view="profile">个人档案</button>
+      <button data-view="apply">申请管理</button>
+      <button data-view="interview">HR 模拟面试</button>
+    </div>
+    <div class="nav-stat">
+      <span>总数 <b id="navTotal">0</b></span>
+      <span>收藏 <b id="navFav">0</b></span>
+      <span>已申请 <b id="navApplied">0</b></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 首页 ================= -->
+<section class="view active" id="view-home">
+  <div class="wrap">
+    <div class="stat-row" id="homeStats"></div>
+    <div class="filters">
+      <h3 style="margin-bottom:10px">活动分类（点击进入活动库）</h3>
+      <div class="chips" id="homeCatChips"></div>
+      <p class="note">本门户为本地单文件应用，所有个人数据（档案 / 收藏 / 申请进度 / 面试记录）仅保存在当前浏览器本地，不上传服务器。费用为公开信息基础上的<strong>区间估值</strong>，申请前务必以官网与项目方最新说明为准。</p>
+    </div>
+    <div class="budget-box">
+      <h3 style="margin-bottom:10px">🚀 快速概览</h3>
+      <div class="row-inline" style="gap:20px;flex-wrap:wrap">
+        <button class="btn" onclick="switchView('explore')">浏览全部活动</button>
+        <button class="btn ghost" onclick="switchView('match')">去智能匹配</button>
+        <button class="btn ghost" onclick="switchView('budget')">算预算 / 对比费用</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 活动库 / 筛选 ================= -->
+<section class="view" id="view-explore">
+  <div class="wrap">
+    <div class="filters">
+      <div class="filter-grid">
+        <div class="field"><label>关键词</label><input id="fSearch" placeholder="项目名 / 方向 / 国家"></div>
+        <div class="field"><label>大类</label><select id="fCat"><option value="">全部</option></select></div>
+        <div class="field"><label>目的地 / 地区</label><select id="fRegion"><option value="">全部</option></select></div>
+        <div class="field"><label>签证类型</label><select id="fVisa"><option value="">全部</option></select></div>
+        <div class="field"><label>食宿形式</label><select id="fStay"><option value="">全部</option></select></div>
+        <div class="field"><label>语言要求</label><select id="fLang"><option value="">全部</option></select></div>
+        <div class="field"><label>最低年龄</label><select id="fAge"><option value="">不限</option><option value="14">14+</option><option value="16">16+</option><option value="18">18+</option><option value="21">21+</option></select></div>
+        <div class="field"><label>可出行时长（周）</label><select id="fDur"><option value="">不限</option><option value="1">≤1 周</option><option value="4">≤4 周</option><option value="12">≤12 周</option><option value="26">≤26 周</option></select></div>
+      </div>
+      <div class="filter-grid" style="margin-top:14px">
+        <div class="field"><label>预算上限（元，估值）</label><input type="number" id="fBudget" placeholder="如 10000，留空不限"></div>
+        <div class="field"><label>筛选条件</label>
+          <div class="row-inline">
+            <label class="check"><input type="checkbox" id="fFund"> 有赞助 / 补贴 / 资助</label>
+            <label class="check"><input type="checkbox" id="fOnline"> 可线上参与</label>
+            <label class="check"><input type="checkbox" id="fCamp"> 含营地 / Camp</label>
+            <label class="check"><input type="checkbox" id="fFree"> 近乎零费用</label>
+          </div>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn" onclick="renderExplore()">应用筛选</button>
+        <button class="btn ghost" onclick="resetFilters()">重置</button>
+        <span class="note" id="resultCount" style="margin-left:auto"></span>
+      </div>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="list" id="exploreList"></div>
+  </div>
+</section>
+
+<!-- ================= 智能匹配 ================= -->
+<section class="view" id="view-match">
+  <div class="wrap">
+    <div class="filters">
+      <h3 style="margin-bottom:12px">填写你的条件，系统按匹配度排序</h3>
+      <div class="form-grid">
+        <div class="field"><label>身份</label><select id="mRole"><option value="">不限</option><option>在校中学生</option><option>在校大学生</option><option>研究生</option><option>已工作</option><option>间隔年 Gap</option></select></div>
+        <div class="field"><label>年龄</label><input type="number" id="mAge" placeholder="如 20"></div>
+        <div class="field"><label>英语 / 语言水平</label><select id="mLang"><option value="">不限</option><option>基础</option><option>中等</option><option>流利</option></select></div>
+        <div class="field"><label>预算上限（元）</label><input type="number" id="mBudget" placeholder="如 15000"></div>
+        <div class="field"><label>可出行时长（周）</label><input type="number" id="mDur" placeholder="如 8"></div>
+        <div class="field"><label>偏好目的地</label><select id="mRegion"><option value="">不限</option></select></div>
+        <div class="field"><label>偏好签证形式</label><select id="mVisa"><option value="">不限</option></select></div>
+        <div class="field"><label>食宿偏好</label><select id="mStay"><option value="">不限</option></select></div>
+      </div>
+      <div class="filter-grid" style="margin-top:14px">
+        <div class="field"><label>优先考虑</label>
+          <div class="row-inline">
+            <label class="check"><input type="checkbox" id="mFund"> 有资助 / 补贴</label>
+            <label class="check"><input type="checkbox" id="mOnline"> 可线上</label>
+            <label class="check"><input type="checkbox" id="mCamp"> 营地 / Camp</label>
+            <label class="check"><input type="checkbox" id="mFree"> 低费用</label>
+          </div>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn" onclick="runMatch()">开始匹配</button>
+        <button class="btn ghost" onclick="clearMatchForm()">清空</button>
+      </div>
+    </div>
+    <div class="list" id="matchList"></div>
+  </div>
+</section>
+
+<!-- ================= 预算 & 对比 ================= -->
+<section class="view" id="view-budget">
+  <div class="wrap">
+    <div class="budget-box">
+      <h3 style="margin-bottom:12px">预算测算器（基于项目估值 + 出行附加项）</h3>
+      <div class="form-grid">
+        <div class="field"><label>选择项目</label><select id="bItem"><option value="">— 选择 —</option></select></div>
+        <div class="field"><label>出行周数</label><input type="number" id="bWeeks" value="4"></div>
+        <div class="field"><label>往返机票估值（元）</label><input type="number" id="bFlight" value="4000"></div>
+        <div class="field"><label>签证 / 材料 / 保险（元）</label><input type="number" id="bVisaFee" value="2000"></div>
+        <div class="field"><label>每周额外生活费（元）</label><input type="number" id="bWeekLife" value="1500"></div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn" onclick="calcBudget()">计算预算</button>
+      </div>
+      <div id="budgetResult" class="note"></div>
+    </div>
+    <div class="budget-box">
+      <h3 style="margin-bottom:12px">费用 & 时间横向对比（勾选项目后点对比）</h3>
+      <div class="row-inline" style="margin-bottom:12px">
+        <button class="btn sm" onclick="addCompareAll()">添加前 6 个</button>
+        <button class="btn ghost sm" onclick="clearCompare()">清空对比</button>
+      </div>
+      <table id="compareTable">
+        <thead><tr><th>项目</th><th>大类</th><th>目的地</th><th>时长</th><th>费用估值</th><th>食宿</th><th>资助/补贴</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 个人档案 ================= -->
+<section class="view" id="view-profile">
+  <div class="wrap">
+    <div class="budget-box">
+      <h3 style="margin-bottom:12px">个人档案（保存在本机浏览器）</h3>
+      <div class="form-grid">
+        <div class="field"><label>昵称 / 姓名</label><input id="pName" placeholder="你的名字"></div>
+        <div class="field"><label>身份</label><select id="pRole"><option value="">—</option><option>在校中学生</option><option>在校大学生</option><option>研究生</option><option>已工作</option><option>间隔年 Gap</option></select></div>
+        <div class="field"><label>年龄</label><input type="number" id="pAge"></div>
+        <div class="field"><label>语言水平</label><select id="pLang"><option value="">—</option><option>基础</option><option>中等</option><option>流利</option></select></div>
+        <div class="field"><label>预算上限（元）</label><input type="number" id="pBudget"></div>
+        <div class="field"><label>可出行时长（周）</label><input type="number" id="pDur"></div>
+        <div class="field"><label>偏好地区</label><select id="pRegion"><option value="">—</option></select></div>
+        <div class="field"><label>签证偏好</label><select id="pVisa"><option value="">—</option></select></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label>技能 / 经历 / 自我介绍</label><textarea id="pBio" placeholder="写你的技能、爱好、公益 / 实习经历、可投入时间等，用于匹配与申请材料准备"></textarea></div>
+      <div class="filter-actions">
+        <button class="btn" onclick="saveProfile()">保存档案</button>
+        <button class="btn ghost" onclick="loadProfileToMatch()">用档案填充匹配条件</button>
+      </div>
+      <p class="note">档案保存后，「智能匹配」会默认读取这里的信息。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 申请管理 ================= -->
+<section class="view" id="view-apply">
+  <div class="wrap">
+    <div class="note" style="margin-bottom:14px">看板状态：收藏 → 已申请 → 面试中 → 已录 Offer / 已拒绝。可在活动卡片或详情中改状态。</div>
+    <div class="kanban" id="kanban"></div>
+  </div>
+</section>
+
+<!-- ================= HR 模拟面试 ================= -->
+<section class="view" id="view-interview">
+  <div class="wrap">
+    <div class="budget-box">
+      <h3 style="margin-bottom:12px">选择项目，生成定向模拟面试题与回答框架</h3>
+      <div class="row-inline">
+        <select id="iItem" style="background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px"></select>
+        <button class="btn" onclick="genMock()">生成面试题</button>
+      </div>
+    </div>
+    <div id="mockResult"></div>
+    <div class="budget-box">
+      <h3 style="margin-bottom:10px">通用准备清单</h3>
+      <div id="checklist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 详情抽屉 -->
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="toast" id="toast"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
