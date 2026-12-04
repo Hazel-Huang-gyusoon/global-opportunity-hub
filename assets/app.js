@@ -185,7 +185,7 @@ function openDrawer(id){
     it.fund?`<span class="tag fund">有赞助/补贴/资助</span>`:"",
     it.online?`<span class="tag online">可线上</span>`:"",
     it.camp?`<span class="tag">含营地</span>`:"",
-    `<span class="tag">${esc(it.verified)}</span>`].join("");
+    `<span class="tag">${esc(it.verified)}</span>"].join("");
   $("#drawer").innerHTML=`
     <div class="card-top"><h2>${esc(it.name)}</h2><button class="btn ghost sm" onclick="closeDrawer()">✕</button></div>
     <div class="badge-row">${tags}</div>
@@ -370,4 +370,5 @@ function renderChecklist(){
 }
 
 /* ============ 启动 ============ */
+if (typeof EXTRA_DATA !== "undefined") DATA.push(...EXTRA_DATA);
 load();initSelects();renderHome();fillProfileForm();renderChecklist();
