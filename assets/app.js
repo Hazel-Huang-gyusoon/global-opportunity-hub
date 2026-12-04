@@ -99,8 +99,8 @@ function getFilters(){
 function matchFilters(it,f){
   if(f.cat&&it.cat!==f.cat)return false;
   if(f.region&&it.region!==f.region)return false;
-  if(f.visa&&it.visa!==f.visa)return false;
-  if(f.stay&&it.stay!==f.stay)return false;
+  if(f.visa&&!it.visa.includes(f.visa))return false;
+  if(f.stay&&!it.stay.includes(f.stay))return false;
   if(f.lang&&langRank(it.lang)<langRank(f.lang))return false;
   if(f.age&&it.ageMin>f.age)return false;
   if(f.dur&&it.durMin>f.dur)return false;
