@@ -32,7 +32,7 @@ global-opportunity-hub/
 ├── assets/
 │   ├── style.css         # 全部样式
 │   ├── data.js          # 基础 34 条活动数据与枚举配置
-│   ├── data-extra.js     # 扩展 33 条活动（EXDATA，启动时并入 DATA）
+│   ├── data-extra.js     # 扩展 33 条活动（EXTRA_DATA，启动时并入 DATA）
 │   └── app.js           # 筛选 / 匹配 / 预算 / 档案 / 申请看板 / 面试逻辑
 └── README.md
 ```
