@@ -12,9 +12,11 @@
 - **申请管理**：看板状态流转 收藏 → 已申请 → 面试中 → 已录 Offer / 已拒绝，可加备注。
 - **HR 模拟面试**：按项目类别生成定向面试题与回答框架，附通用准备清单。
 
-## 收录大类（15 类，34 条活动）
+## 收录大类（15 类，共 67 条活动）
 
 国际义工/志愿者、野生动物与环保、打工换宿/旅居、互惠生 Au Pair、工作旅行 SWT/WHV、交换生/文化交流、学术交换/奖学金、青年峰会/论坛、国际会议/MUN、营地 Camp/夏令营、竞赛/创新创业、国际 NGO 派驻、线上志愿/远程实习、国内志愿/赛会、资助平台。
+
+覆盖：政府奖学金（Chevening / DAAD / Fulbright / MEXT / GKS / Australia Awards / CSC 公派与国际组织实习 / Erasmus+）、打工度假（新澳日韩加德）、分国别 Au Pair（美德法西）、国际峰会与 MUN（OYW、UN Youth Assembly、HMUN）、科研营（GRIPS / FuSEP / HKU SRP / NUS 暑期）、竞赛（世界学者杯 / 五大学科奥赛 / 创新创业大赛）、志愿与环保细分、交换组织（YFU / AFS / ASSE / ESC）、资助聚合平台等。
 
 ## 数据与免责说明
 
@@ -26,11 +28,12 @@
 
 ```
 global-opportunity-hub/
-├── index.html          # 入口页面（视图骨架 + 导航）
+├── index.html            # 入口页面（视图骨架 + 导航）
 ├── assets/
-│   ├── style.css       # 全部样式
-│   ├── data.js         # 34 条活动数据与枚举配置
-│   └── app.js          # 筛选 / 匹配 / 预算 / 档案 / 申请看板 / 面试逻辑
+│   ├── style.css         # 全部样式
+│   ├── data.js          # 基础 34 条活动数据与枚举配置
+│   ├── data-extra.js     # 扩展 33 条活动（EXDATA，启动时并入 DATA）
+│   └── app.js           # 筛选 / 匹配 / 预算 / 档案 / 申请看板 / 面试逻辑
 └── README.md
 ```
 
