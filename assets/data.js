@@ -12,8 +12,8 @@ const CATEGORIES = [
 ];
 
 const REGIONS = ["欧洲","北美","澳新","亚洲","非洲","拉美","全球","线上","国内"];
-const VISAS = ["无需签证/线上","旅游/访客签","J-1 交流签","学生签","工作度假签 WHV","工作签","项目担保签","免签/落地签","待定"];
-const STAYS = ["自理","接待方提供食宿","营地包食宿","寄宿家庭","宿舍/租房补贴","互换食宿","自理+补贴"];
+const VISAS = ["无需签证/线上","旅游/访客签","旅游签","J-1 交流签","学生签","学生交换签","工作度假签 WHV","工作签","项目担保签","互惠生签证","申根签","免签/落地签","待定"];
+const STAYS = ["自理","接待方提供食宿","项目包食宿","营地包食宿","寄宿家庭","宿舍/租房补贴","互换食宿","自理+补贴"];
 
 const DATA = [
 /* ---------- 截图中出现的平台 ---------- */
@@ -59,4 +59,3 @@ const DATA = [
 /* ---------- 资助平台汇总 ---------- */
 {id:"grant-youth",name:"青年奖学金/资助信息聚合",cat:"资助平台",region:"全球",dest:"各国",visa:"视项目",stay:"视项目",lang:"中等",ageMin:16,durMin:1,durMax:52,costMin:0,costMax:0,fund:true,online:true,camp:false,salary:"资助/奖学金",desc:"汇总各国政府奖学金、基金会资助、青年基金、会议奖学金等；申请前核对截止日期、资格与官方渠道。",url:"https://www.scholars4dev.com/",verified:"估值参考",tags:["资助","奖学金","聚合"]},
 {id:"green-volunteer",name:"环保/动物保护志愿组织",cat:"野生动物与环保",region:"全球",dest:"自然保护区/社区",visa:"项目担保签",stay:"营地包食宿",lang:"基础",ageMin:18,durMin:1,durMax:8,costMin:5000,costMax:25000,fund:false,online:false,camp:true,salary:"无报酬",desc:"海洋保护、雨林修复、动物救助、社区环保等短期志愿营地，部分非营利组织收取项目成本费。",url:"https://www.ecovolunteer.org/",verified:"估值参考",tags:["环保","营地","动物"]}
-];
