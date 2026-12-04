@@ -50,6 +50,20 @@
 <!-- ================= 活动库 / 筛选 ================= -->
 <section class="view" id="view-explore">
   <div class="wrap">
+    <div class="filters" style="border-left:3px solid var(--brand,#4a7cff)">
+      <h3 style="margin-bottom:8px">📥 本地导入清单（JSON / CSV，仅保存在本机浏览器）</h3>
+      <p class="note" style="margin-bottom:10px">可把从官网/目录网站整理来的项目清单导入本门户并自动去重合并。JSON 为对象数组；CSV 表头支持 name,cat,region,dest,visa,stay,lang,ageMin,durMin,durMax,costMin,costMax,fund,online,camp,salary,desc,url,tags。</p>
+      <div class="row-inline" style="gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <input type="file" id="importFile" accept=".json,.csv,.txt" style="color:var(--txt)">
+        <button class="btn sm" onclick="importFile()">读取文件导入</button>
+        <button class="btn ghost sm" onclick="const b=document.getElementById('pasteBox');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')b.focus()">粘贴文本导入</button>
+        <button class="btn ghost sm" onclick="importPaste()">导入粘贴内容</button>
+        <button class="btn ghost sm" onclick="exportLoaded()">导出当前清单 JSON</button>
+        <button class="btn ghost sm" onclick="window.open('https://www.goabroad.com','_blank')">GoAbroad 目录 ↗</button>
+      </div>
+      <textarea id="pasteBox" style="display:none;width:100%;min-height:90px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px" placeholder='[{"name":"项目名","cat":"营地 Camp/夏令营","region":"欧洲","dest":"德国","url":"https://..."}]'></textarea>
+      <div id="importMsg" class="note" style="margin-top:6px"></div>
+    </div>
     <div class="filters">
       <div class="filter-grid">
         <div class="field"><label>关键词</label><input id="fSearch" placeholder="项目名 / 方向 / 国家"></div>
@@ -156,10 +170,10 @@
       <div class="form-grid">
         <div class="field"><label>昵称 / 姓名</label><input id="pName" placeholder="你的名字"></div>
         <div class="field"><label>身份</label><select id="pRole"><option value="">—</option><option>在校中学生</option><option>在校大学生</option><option>研究生</option><option>已工作</option><option>间隔年 Gap</option></select></div>
-        <div class="field"><label>年龄</label><input type="number" id="pAge"></div>
+        <div class="field"><label>年龄</label><input id="pAge"></div>
         <div class="field"><label>语言水平</label><select id="pLang"><option value="">—</option><option>基础</option><option>中等</option><option>流利</option></select></div>
-        <div class="field"><label>预算上限（元）</label><input type="number" id="pBudget"></div>
-        <div class="field"><label>可出行时长（周）</label><input type="number" id="pDur"></div>
+        <div class="field"><label>预算上限（元）</label><input id="pBudget"></div>
+        <div class="field"><label>可出行时长（周）</label><input id="pDur"></div>
         <div class="field"><label>偏好地区</label><select id="pRegion"><option value="">—</option></select></div>
         <div class="field"><label>签证偏好</label><select id="pVisa"><option value="">—</option></select></div>
       </div>
@@ -205,6 +219,7 @@
 <div class="toast" id="toast"></div>
 <script src="assets/data.js"></script>
 <script src="assets/data-extra.js"></script>
+<script src="assets/data-extra2.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
