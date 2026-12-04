@@ -1,6 +1,9 @@
 {
   "name": "global-opportunity-hub",
   "version": "1.0.0",
-  "description": "全球活动/志愿者/交换/工作旅行/营地/峰会/竞赛/资助平台一站式汇总门户（本地单文件 HTML）",
-  "private": true
+  "description": "全球活动/志愿者/交换/工作旅行/营地/峰会/竞赛/资助平台一站式汇总门户（本地静态网页，无后端依赖）",
+  "private": true,
+  "scripts": {
+    "start": "echo 用浏览器打开 index.html 即可，无需构建"
+  }
 }
